@@ -1,62 +1,83 @@
-# SHB Banking Portal
+# SHB Bank Management System Portal
 
-A Java web mini project for **SHB (State Holder Bank)**. It uses Java 17, HTML5, CSS3, JSP, Jakarta Servlets 6.0, JDBC, MySQL, MySQL Connector/J 9.4.0 and Apache Tomcat 10.1 or newer. It is structured as a Maven web application and can be opened in Apache NetBeans. The pages follow the supplied SHB login reference with a purple palette and a responsive layout.
+##Project Description
+The SHB Bank Management System is an educational web application for managing basic banking operations. Customers can register, sign in, view their account balance and full transaction history, and perform deposits, withdrawals, and transfers. Administrators can search customers, open customer accounts, review account details and transactions, and activate or deactivate accounts.
 
-## Features
-
-- Customer self-registration, login, logout and a 15-minute idle session timeout
-- Account overview, balance, deposit, withdrawal, SHB-to-SHB transfer, and complete customer transaction history
-- Password change and simple password storage for classroom demonstrations
-- Admin login, customer search, customer/account opening, account activation/deactivation, and complete account transaction history
-- Foreign keys, unique account numbers, indexes, login activity records, and atomic balance/transaction updates
-- Prepared SQL statements, session ID renewal on customer login, and session CSRF tokens on forms
-
-This is an educational mini project. Passwords are stored as readable text so they can be inspected in phpMyAdmin; use this only with local demo data. It does not integrate with real payment rails or represent a production banking system.
-
-## Requirements
-
-- JDK 17
-- Apache Maven 3.9+
-- MySQL Server 8.0+
-- MySQL Connector/J 9.4.0 (included by Maven)
+The application is built with Java 17, Jakarta Servlets, JSP, JDBC, and MySQL. It runs on Apache Tomcat and uses a browser-based interface. Customer registration and administrator account creation each open one savings account. Transfers update both account balances and record both sides of the transaction in a database transaction.
+Technologies Used
+- Java 17
+- HTML5
+- CSS3
+- Jakarta Servlets 6.0
+- JSP
+- JDBC
+- MySQL
+- MySQL Connector/J 9.4.0
+- Maven
 - Apache Tomcat 10.1 or newer
-- Apache NetBeans IDE with Maven support
-- XAMPP Control Panel for the local MySQL-compatible database service
+- Apache NetBeans IDE
+- XAMPP MySQL service for local development
+Features
+- Customer registration, login, and logout
+- Automatic savings account opening for each new customer
+- Account number, account status, and current balance display
+- Deposit, withdrawal, and SHB-to-SHB transfer operations
+- Full transaction history for customer accounts
+- Customer password change
+- Session-based login with a 15-minute idle timeout
+- Admin login and dashboard
+- Search and view customer records
+- Create a customer and open an account
+- View account details and full account transaction history
+- View all recorded transactions
+- Activate or deactivate customer accounts
+- Database transaction handling for money transfers
+Project Architecture
+The application uses a servlet-based web architecture:
+- JSP views — Render the login, registration, customer dashboard, and admin pages.
+- Controller — PortalServlet routes customer and administrator requests.
+- DAO — BankDao runs prepared SQL queries and updates database records.
+- Database utility — Db opens JDBC connections using the configured database URL and credentials.
+- Database — MySQL stores administrators, customers, accounts, transactions, beneficiaries, and login logs.
+Database Details
+- Database name: advanced_bank_demo_db
+- Database: MySQL
+- Schema setup file: Database/advanced_bank_demo_db.sql
+- Sample data file: Database/sample_data.sql
+- Tables: admins, customers, accounts, transactions, beneficiaries, and login_logs
+The schema includes primary keys, foreign keys, indexes, unique account numbers, and decimal fields for account balances and transaction amounts. Import the sample data script once after creating the schema.
+Installation and Execution
+1. Install JDK 17, Apache NetBeans with Maven support, and Apache Tomcat 10.1 or newer.
+2. Start Apache and MySQL in the XAMPP Control Panel.
+3. Open http://localhost/phpmyadmin and import Database/advanced_bank_demo_db.sql.
+4. Import Database/sample_data.sql once to add the demo accounts and records.
+5. Open the project folder containing pom.xml in NetBeans and wait for Maven dependencies to load.
+6. Register Apache Tomcat in NetBeans if it is not already configured.
+7. Reload the Maven project, then choose Clean and Build followed by Run.
+8. Open the customer portal at http://localhost:8080/shb-bank-portal/app/login.
+9. Open the admin portal at http://localhost:8080/shb-bank-portal/app/admin-login.
+If NetBeans assigns a different context path, use the URL shown in the deployment output.
+Database Setup
+1. Start the MySQL service in XAMPP.
+2. Open http://localhost/phpmyadmin.
+3. Select Import and choose Database/advanced_bank_demo_db.sql from the project folder.
+4. Click Go to create the database and tables.
+5. Import Database/sample_data.sql once to load the sample records.
+6. Confirm that the tables appear under advanced_bank_demo_db.
+The default JDBC URL in src/main/java/com/shb/bank/util/Db.java is:
+jdbc:mysql://localhost:3307/advanced_bank_demo_db?useSSL=false&serverTimezone=UTC
+The default database username is root and the password is blank. Update the JDBC settings if your local MySQL port or credentials differ. If Tomcat reports No suitable driver found, reload the Maven project and run Clean and Build. Confirm that mysql-connector-j-9.4.0.jar is included under target/shb-bank-portal/WEB-INF/lib.
+Demo Login Accounts
+These accounts are added by Database/sample_data.sql:
+- Admin: demo_admin / AdminDemo@12345
+- Customer: aarav.demo@shb.test / CustomerOne@123
+- Customer: meera.demo@shb.test / CustomerTwo@123
+Screenshots
+Add screenshots of the SHB login page, customer dashboard, and admin dashboard here.
+Deployment
+The application is packaged as a Maven WAR for deployment to Apache Tomcat. For a local run, deploy it through NetBeans or copy target/shb-bank-portal.war to Tomcat’s webapps directory. No public deployment URL is configured.
+GitHub Repository
+Add the URL of the SHB project repository here after publishing it.
 
-## Setup
-
-1. In XAMPP Control Panel, start **Apache** and **MySQL**, then open phpMyAdmin. Import `Database/advanced_bank_demo_db.sql` and confirm that the `advanced_bank_demo_db` schema was created. The schema collation works with MySQL and MariaDB.
-   To populate every table with demo records, also import `Database/sample_data.sql` once. Demo logins are `demo_admin` / `AdminDemo@12345`, `aarav.demo@shb.test` / `CustomerOne@123`, and `meera.demo@shb.test` / `CustomerTwo@123`.
-2. Check the server type shown in phpMyAdmin. XAMPP commonly bundles MariaDB under the **MySQL** service name. This project includes MySQL Connector/J 9.4.0 and is configured for MySQL Server 8.0+. If your XAMPP instance is MariaDB and the JDBC driver cannot connect, use MySQL Server 8.0+ for this project, or replace the driver and JDBC URL with MariaDB Connector/J and `jdbc:mariadb:`.
-3. Set JDBC connection settings before starting Tomcat. The defaults are `jdbc:mysql://localhost:3307/advanced_bank_demo_db`, user `root`, and an empty password. The default port is set to 3307 to match your XAMPP setup; change it in `Db.java` if your XAMPP MySQL port is different. Override settings with `SHB_DB_URL`, `SHB_DB_USER`, and `SHB_DB_PASSWORD` if needed.
-4. Open the project in NetBeans using **File → Open Project**, select this folder, and let Maven resolve dependencies. The `pom.xml` configures Java 17, Servlet 6.0 and Connector/J 9.4.0.
-5. To build the deployable WAR from a terminal in the project directory:
-
-   ```powershell
-   mvn clean package
-   ```
-
-   If Tomcat reports `No suitable driver found`, reload the Maven project and run **Clean and Build**. Confirm `mysql-connector-j-9.4.0.jar` is packaged under `target/shb-bank-portal/WEB-INF/lib`.
-
-6. If you did not import the demo data, you can create an admin account. Supply an admin username and a password of at least 12 characters using environment variables, then run the bootstrap helper with the Maven dependencies on its classpath:
-
-   ```powershell
-   mvn dependency:build-classpath "-Dmdep.outputFile=target/classpath.txt"
-   $env:SHB_ADMIN_USER = "shbadmin"
-   $env:SHB_ADMIN_PASSWORD = "Choose-a-long-unique-password"
-   java -cp "target/classes;$(Get-Content target/classpath.txt)" com.shb.bank.util.AdminBootstrap
-   ```
-
-7. In NetBeans, register Apache Tomcat 10.1+ under **Tools → Servers** and deploy the project, or copy `target/shb-bank-portal.war` to Tomcat's `webapps` directory. Start Tomcat and open:
-
-   - Customer portal: `http://localhost:8080/shb-bank-portal/app/login`
-   - Admin portal: `http://localhost:8080/shb-bank-portal/app/admin-login`
-
-## Notes
-
-- New customer accounts start with a zero balance and an account number generated from the customer ID.
-- Each registration opens one savings account. Admins can view a customer's account details and full transaction history; the admin dashboard lists all customers and all transactions.
-- For a transfer, both account rows are locked and both balance changes and transaction entries commit together. Any failure rolls the transaction back.
-- Passwords are stored in the `password` column as readable text to make this classroom demo easy to inspect. Do not reuse real passwords or deploy this version publicly.
-- The schema includes `beneficiaries` for extension, but saved-recipient management is not part of this mini project's current pages.
-- Keep database credentials outside source control. Use HTTPS and review the application with a security professional before adapting it for real financial use.
+##Author
+Sssvardhan
